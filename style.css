@@ -1,0 +1,157 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.container {
+    width: 100%;
+    height: 100vh;
+    display: grid;
+    grid-template-areas: 
+    "header header "
+    "sidebar main"
+    "footer footer";
+    grid-template-columns: 1fr 7fr;
+    grid-template-rows: 120px 1fr 70px;
+}
+
+
+header {
+    grid-area: header;
+    background-color: #A0B9BF;
+    color: #343c46;
+    font-size: 2.5em;
+    font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+    display: flex;
+    padding-left: 1em;
+    align-items: center;
+    text-align: left;
+}
+
+nav {
+    grid-area:sidebar;
+    background-color: #9DACB2;
+    color: black;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+nav ul {
+    list-style: none;
+    text-decoration: none;
+}
+
+nav ul a {
+    text-decoration: none;
+    color: black;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 1.1em;
+    padding-bottom: 3.5em;
+
+    display: block;
+}
+main {
+    grid-area: main;
+    padding: 2em;
+    background-color: #b7caff;
+    color: black;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    grid-auto-rows: 12em;
+    align-items: center;
+    justify-items: center;
+    align-content: center;
+    gap: 2em;
+
+
+}
+
+footer {
+    grid-area: footer;
+    background-color: #8fa0ac;
+    padding: 1em;
+    font-family: Arial, Helvetica, sans-serif;
+    font-style: oblique;
+    display: flex;
+    justify-content: center;
+    justify-content: center;
+}
+
+
+.card {
+    background-color: rgb(183, 183, 209);
+    width: 18em;
+    height: 12em;
+    font-family: cursive;
+    display: flex;
+     align-items: center;
+     justify-content: center;
+}
+
+.card img {
+    width: 16em;
+    height: 10em;
+    object-fit: cover;
+    border-radius: .5rem;
+}
+
+.card.destacado {
+    grid-column: 1 / 3;
+    grid-row: 1 / 2;
+    width: 100%;
+    max-width: 38em;
+    padding: 2rem;
+    background-color: rgb(159, 173, 184);
+    display: flex;
+    flex-direction: column;
+    gap: .75rem;
+    overflow: hidden;
+}
+
+.card.destacado img {
+    width: 100%;
+    height: 8em;
+    object-fit: cover;
+    border-radius: .5rem;
+}
+
+
+
+@media (max-width: 768px) {
+   .container {
+    grid-template-areas: 
+    "header header"
+    "main main"
+    "sidebar sidebar"
+    "footer footer";
+    grid-template-rows: auto 1fr 1fr auto;
+   }
+
+    main {
+        display: flex;
+        flex-direction: column;
+         grid-template-columns: 1fr;
+         grid-auto-rows: auto;
+    }
+
+    .card {
+        width: 12em;
+        height: 10em;
+    }
+    .card.destacado img {
+        height: 5.5em;
+    }
+
+    .card img {
+        height: 8em;
+        width: 10em;
+    }
+
+    nav {
+        padding-top: 3.5em;
+    }
+
+}
